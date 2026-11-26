@@ -8,3 +8,4 @@ Drawings. Click to see them rendered:
 - [3. Follow](https://htmlpreview.github.io/?https://github.com/nitsanavni/live-notes-vibe-connector/blob/main/docs/drawings/3-follow.html)
 - [4. Leave](https://htmlpreview.github.io/?https://github.com/nitsanavni/live-notes-vibe-connector/blob/main/docs/drawings/4-leave.html)
 - [5. The development environment](https://htmlpreview.github.io/?https://github.com/nitsanavni/live-notes-vibe-connector/blob/main/docs/drawings/5-dev-environment.html)
+- [6. The waker and the two feeds](https://htmlpreview.github.io/?https://github.com/nitsanavni/live-notes-vibe-connector/blob/main/docs/drawings/6-waker-and-feeds.html)

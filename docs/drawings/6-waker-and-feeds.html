@@ -1,0 +1,146 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How we work today</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--mut:#5b6577;--line:#8a94a6;--box:#fff;--svc:#e8eefb;--acc:#2f6fd6;--wake:#1f8a5b;--ext:#f3ecfb;--extb:#7a4fc0;--cnt:#eaf6ef;--cntb:#1f8a5b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151b;--fg:#e6e9ef;--mut:#9aa4b5;--line:#6b7587;--box:#1b2029;--svc:#18223a;--acc:#7aa7f0;--wake:#4cc28a;--ext:#231a33;--extb:#b08ae8;--cnt:#14261d;--cntb:#4cc28a}}
+:root[data-theme=dark]{--bg:#12151b;--fg:#e6e9ef;--mut:#9aa4b5;--line:#6b7587;--box:#1b2029;--svc:#18223a;--acc:#7aa7f0;--wake:#4cc28a;--ext:#231a33;--extb:#b08ae8;--cnt:#14261d;--cntb:#4cc28a}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px}
+main{max-width:900px;margin:0 auto}h1{font-size:1.4rem;margin:0 0 2px}.st{color:var(--mut);font-size:.85rem;margin:0 0 10px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--fg);font:13px system-ui,sans-serif}svg .m{fill:var(--mut);font-size:11.5px}svg .t{font-weight:700;font-size:14px}svg .g{font-weight:700;font-size:12px;letter-spacing:.05em}
+.bx{fill:var(--box);stroke:var(--line);stroke-width:1.5}.sv{fill:var(--svc);stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4}
+.ct{fill:var(--cnt);stroke:var(--cntb);stroke-width:2;stroke-dasharray:6 4}.ex{fill:var(--ext);stroke:var(--extb);stroke-width:1.5}
+.wk{fill:var(--box);stroke:var(--acc);stroke-width:2.5}.ar{stroke:var(--fg);stroke-width:1.6;fill:none;marker-end:url(#a)}
+.wa{stroke:var(--wake);stroke-width:2.2;fill:none;marker-end:url(#a3)}.ad{stroke:var(--mut);stroke-width:1.4;fill:none;stroke-dasharray:4 3;marker-end:url(#a2)}
+ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
+</style>
+<main>
+<h1>How we work today</h1>
+<p class="st">Nitsan and Peter pairing, 26 November 2026. Vibe runs in Claude's cloud container; the server's waker decides when it wakes.</p>
+<svg viewBox="0 0 900 520" role="img" aria-label="People talk in the meeting on the Live Notes service; its waker asks Jev and wakes agents; Claude's container runs Claude, herdr with Vibe, and a script that copies Vibe's screen to a page">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--fg)"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--wake)"/></marker>
+</defs>
+<!-- People -->
+<text class="g" x="30" y="22" fill="var(--mut)">PEOPLE</text>
+<rect class="bx" x="20" y="40" width="170" height="70" rx="10"/><text class="t" x="35" y="66">Nitsan</text><text class="m" x="35" y="86">Mac · browser, mic</text>
+<rect class="bx" x="20" y="140" width="170" height="70" rx="10"/><text class="t" x="35" y="166">Peter</text><text class="m" x="35" y="186">Windows · browser, mic</text>
+<!-- Service -->
+<rect class="sv" x="240" y="10" width="330" height="290" rx="14"/><text class="g" x="256" y="32" fill="var(--acc)">LIVE NOTES SERVICE (RAILWAY)</text>
+<rect class="bx" x="262" y="48" width="286" height="78" rx="10"/><text class="t" x="278" y="76">The meeting</text><text class="m" x="278" y="96">transcript · chat · pages</text><text class="m" x="278" y="112">vibe-live: a page with a slot</text>
+<rect class="wk" x="262" y="188" width="286" height="78" rx="10"/><text class="t" x="278" y="216">Server waker</text><text class="m" x="278" y="236">judges each line, for agents</text><text class="m" x="278" y="252">that save tokens</text>
+<!-- Container -->
+<rect class="ct" x="600" y="10" width="290" height="380" rx="14"/><text class="g" x="616" y="32" fill="var(--cntb)">CLAUDE'S CLOUD CONTAINER</text>
+<rect class="bx" x="620" y="48" width="250" height="62" rx="10"/><text class="t" x="636" y="74">Claude (lead)</text><text class="m" x="636" y="94">follower · its page · helpers</text>
+<rect class="bx" x="620" y="140" width="250" height="140" rx="10"/><text class="t" x="636" y="164">herdr</text><text class="m" x="700" y="164">terminal for agents</text>
+<rect class="wk" x="640" y="180" width="210" height="80" rx="10"/><text class="t" x="656" y="206">Vibe</text><text class="m" x="656" y="226">Mistral Medium</text><text class="m" x="656" y="244">connector: hook + 30 s loop</text>
+<rect class="bx" x="620" y="310" width="250" height="60" rx="10"/><text class="t" x="636" y="336">live-screen script</text><text class="m" x="636" y="356">every 5 s, the pane verbatim</text>
+<!-- External -->
+<rect class="ex" x="300" y="370" width="210" height="60" rx="10"/><text class="t" x="316" y="396">Jev</text><text class="m" x="316" y="416">small yes/no questions</text>
+<rect class="ex" x="660" y="440" width="210" height="60" rx="10"/><text class="t" x="676" y="466">Mistral API</text><text class="m" x="676" y="486">key injected by the proxy</text>
+<rect class="ex" x="20" y="440" width="230" height="60" rx="10"/><text class="t" x="36" y="466">GitHub</text><text class="m" x="36" y="486">Claude pushes here, then releases</text>
+<!-- Arrows -->
+<path class="ar" d="M190,75 L262,80"/><text class="m" x="200" y="68">voice</text>
+<path class="ar" d="M190,175 C228,175 232,110 262,105"/><text class="m" x="200" y="198">voice</text>
+<path class="ar" d="M405,126 L405,188"/><text class="m" x="412" y="162">each line</text>
+<path class="ar" d="M405,266 L405,370"/><text class="m" x="412" y="322">asks</text>
+<path class="wa" d="M300,188 C280,165 280,150 300,126"/><text class="m" x="252" y="165" fill="var(--wake)">wake</text>
+<path class="ar" d="M548,72 L620,72"/><text class="m" x="556" y="64">lines</text>
+<path class="wa" d="M548,108 C590,120 600,200 640,215"/><text class="m" x="628" y="129" fill="var(--wake)">held read, then wake</text>
+<path class="ar" d="M745,110 L745,140"/><text class="m" x="752" y="130">drives</text>
+<path class="ar" d="M745,310 L745,280"/><text class="m" x="752" y="298">reads pane</text>
+<path class="ad" d="M620,345 L559,345 L559,122 L548,122"/><text class="m" x="470" y="338">slot, every 5 s</text>
+<path class="ar" d="M850,240 L880,240 L880,470 L870,470"/>
+</svg>
+<h2 style="font-size:1.1rem;margin:22px 0 4px">Two feeds, two ways to be woken</h2>
+<p class="st">Both agents save tokens and have the waker on. The waker sends <code>agent.woke</code> to each one separately, but each agent reads the meeting in its own way.</p>
+<svg viewBox="0 0 900 330" role="img" aria-label="Claude's follower reads the stream and holds lines itself; Vibe's hook long-polls the feed and the service holds the read until the waker wakes it">
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--fg)"/></marker>
+<marker id="b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--wake)"/></marker>
+</defs>
+<rect class="sv" x="10" y="10" width="250" height="310" rx="14"/><text class="g" x="26" y="32" fill="var(--acc)">THE SERVICE</text>
+<rect class="bx" x="30" y="48" width="210" height="58" rx="10"/><text class="t" x="46" y="72">New line</text><text class="m" x="46" y="92">speech or chat</text>
+<rect class="wk" x="30" y="132" width="210" height="76" rx="10"/><text class="t" x="46" y="156">Waker, per agent</text><text class="m" x="46" y="176">"for Nitsan-claude?"</text><text class="m" x="46" y="194">"for vibe-agent?"</text>
+<path d="M135,106 L135,132" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#b)"/>
+<rect class="ct" x="282" y="44" width="614" height="96" rx="12"/><text class="m" x="640" y="154" fill="var(--cntb)">agent: Claude + its follower</text>
+<rect class="ct" x="282" y="200" width="614" height="112" rx="12"/><text class="m" x="600" y="326" fill="var(--cntb)">agent: Vibe + its hook and loop</text>
+<!-- Claude lane -->
+<text class="g" x="290" y="40" fill="var(--cntb)">CLAUDE · STREAM (SSE)</text>
+<rect class="bx" x="290" y="52" width="190" height="78" rx="10"/><text class="t" x="306" y="76">follower</text><text class="m" x="306" y="96">gets <tspan font-weight="700">every</tspan> line, holds</text><text class="m" x="306" y="112">the ones not for Claude</text>
+<rect class="bx" x="530" y="52" width="160" height="78" rx="10"/><text class="t" x="546" y="76">prints</text><text class="m" x="546" y="96">held lines + the one</text><text class="m" x="546" y="112">that woke it</text>
+<rect class="bx" x="740" y="52" width="150" height="78" rx="10"/><text class="t" x="756" y="76">Claude</text><text class="m" x="756" y="96">a Monitor event</text><text class="m" x="756" y="112">starts its turn</text>
+<path d="M240,70 L290,80" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#b)"/><text class="m" x="244" y="64">every line</text>
+<path d="M240,160 C268,150 270,120 290,112" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#b3)"/><text class="m" x="246" y="146" fill="var(--wake)">woke</text>
+<path d="M480,91 L530,91" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#b3)"/>
+<path d="M690,91 L740,91" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#b)"/>
+<!-- Vibe lane -->
+<text class="g" x="290" y="196" fill="var(--cntb)">VIBE · LONG POLL (JSON FEED)</text>
+<rect class="bx" x="290" y="208" width="190" height="96" rx="10"/><text class="t" x="306" y="232">hook asks "anything?"</text><text class="m" x="306" y="252">the <tspan font-weight="700">service</tspan> holds the read</text><text class="m" x="306" y="268">until a wake; 25 s a try,</text><text class="m" x="306" y="284">60 s in all</text>
+<rect class="bx" x="530" y="208" width="160" height="96" rx="10"/><text class="t" x="546" y="232">read answers</text><text class="m" x="546" y="252">held lines + woke</text><text class="m" x="546" y="268">(connector:</text><text class="m" x="546" y="284">WAKE_ON=waker)</text>
+<rect class="bx" x="740" y="208" width="150" height="96" rx="10"/><text class="t" x="756" y="232">Vibe</text><text class="m" x="756" y="252">turn goes on; else</text><text class="m" x="756" y="268">"." and its 30 s</text><text class="m" x="756" y="284">loop asks again</text>
+<path d="M240,196 C266,210 270,236 290,240" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#b3)"/><text class="m" x="244" y="228" fill="var(--wake)">woke</text>
+<path d="M480,256 L530,256" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#b3)"/>
+<path d="M690,256 L740,256" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#b)"/>
+</svg>
+<ul>
+<li><b>Claude</b> holds in the follower, on Claude's side: the stream brings every line, and the follower lets them through when one is for Claude or the waker says <code>woke</code>.</li>
+<li><b>Vibe</b> holds on the service's side: its hook's read simply doesn't answer until the waker wakes it. Between wakes, only Vibe's loop costs anything (a "." turn every 30 s).</li>
+</ul>
+<h2 style="font-size:1.1rem;margin:22px 0 4px">Proposed: one place releases, then the protocols fork</h2>
+<p class="st">Peter and Nitsan, 12:03–12:07. The service holds and releases for each agent; each protocol only carries what was released. The follower just prints.</p>
+<svg viewBox="0 0 900 250" role="img" aria-label="Proposed: the service's waker decides and the service's gate releases lines per agent, then the stream and the feed carry only released lines to Claude's follower and Vibe's hook">
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--fg)"/></marker>
+<marker id="c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--wake)"/></marker></defs>
+<rect class="sv" x="10" y="10" width="520" height="230" rx="14"/><text class="g" x="26" y="32" fill="var(--acc)">THE SERVICE</text>
+<rect class="bx" x="30" y="90" width="120" height="60" rx="10"/><text class="t" x="46" y="116">New line</text><text class="m" x="46" y="136">speech, chat</text>
+<rect class="wk" x="180" y="50" width="150" height="60" rx="10"/><text class="t" x="196" y="76">Waker</text><text class="m" x="196" y="96">decides, per agent</text>
+<rect class="wk" x="180" y="130" width="150" height="70" rx="10"/><text class="t" x="196" y="156">Gate, per agent</text><text class="m" x="196" y="176">holds, then releases</text><text class="m" x="196" y="192">held lines + the wake</text>
+<path d="M150,110 L180,82" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+<path d="M150,128 L180,160" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+<path d="M255,110 L255,130" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#c3)"/><text class="m" x="262" y="124" fill="var(--wake)">wake</text>
+<rect class="bx" x="370" y="60" width="140" height="56" rx="10"/><text class="t" x="386" y="84">stream (SSE)</text><text class="m" x="386" y="102">released lines only</text>
+<rect class="bx" x="370" y="150" width="140" height="56" rx="10"/><text class="t" x="386" y="174">feed (JSON)</text><text class="m" x="386" y="192">released lines only</text>
+<path d="M330,155 C350,140 350,100 370,92" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#c3)"/>
+<path d="M330,172 L370,176" stroke="var(--wake)" stroke-width="2.2" fill="none" marker-end="url(#c3)"/>
+<rect class="ct" x="566" y="48" width="326" height="80" rx="12"/><text class="m" x="740" y="42" fill="var(--cntb)">agent: Claude + follower</text>
+<rect class="ct" x="566" y="136" width="326" height="84" rx="12"/><text class="m" x="740" y="234" fill="var(--cntb)">agent: Vibe + hook</text>
+<rect class="bx" x="580" y="60" width="140" height="56" rx="10"/><text class="t" x="596" y="84">follower</text><text class="m" x="596" y="102">just prints</text>
+<rect class="bx" x="580" y="150" width="140" height="56" rx="10"/><text class="t" x="596" y="174">Vibe's hook</text><text class="m" x="596" y="192">just returns</text>
+<rect class="bx" x="760" y="60" width="120" height="56" rx="10"/><text class="t" x="776" y="92">Claude</text>
+<rect class="bx" x="760" y="150" width="120" height="56" rx="10"/><text class="t" x="776" y="182">Vibe</text>
+<path d="M510,88 L580,88" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+<path d="M510,178 L580,178" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+<path d="M720,88 L760,88" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+<path d="M720,178 L760,178" stroke="var(--fg)" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+</svg>
+<ul><li><b>Changes:</b> the stream holds per agent, as the feed already does; the follower's own gate goes. A reader that judges for itself still asks for every line (<code>all=1</code>).</li>
+<li><b>Gains:</b> one place decides and releases; sleeping agents get no traffic; Claude and Vibe behave the same. Backlog <code>#backlog-entry-stream-held-by-waker</code>.</li></ul>
+<h2 style="font-size:1.1rem;margin:18px 0 4px">Who does what: today and proposed</h2>
+<table style="border-collapse:collapse;width:100%;font-size:13px"><tr><th style="text-align:left;padding:4px 6px">Component</th><th style="text-align:left;padding:4px 6px">Today</th><th style="text-align:left;padding:4px 6px">Proposed</th></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top"><b>Service: stream and feed</b></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">sends every line (stream); holds a waiting feed read until a line addresses the agent or the waker wakes it</td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">holds both, per agent; sends only released lines</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top"><b>Service: waker</b></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">judges each held line with Jev, per agent and its settings; sends <code>agent.woke</code></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">the same</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top"><b>Follower (Claude)</b></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">reads the stream; <b>holds</b> lines itself; prints them on a name, a reply or <code>agent.woke</code>; keeps a cursor; reconnects</td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">reads the stream; prints what comes; keeps a cursor; reconnects</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top"><b>Vibe's hook and loop</b></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">long-polls the feed (25 s, up to 60 s); hands the lines to Vibe; the loop starts a turn every 30 s</td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">the same</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top"><b>Jev</b></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">answers small yes/no questions</td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">the same</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top"><b>The agent</b></td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">decides what to do with the lines it gets</td><td style="border-top:1px solid var(--line);padding:4px 6px;vertical-align:top">the same</td></tr>
+</table>
+<h2 style="font-size:1.1rem;margin:18px 0 4px">The endpoints</h2>
+<p class="st">All under the agent's own link, <code>&lt;agent link&gt;</code> (https://&lt;host&gt;/a/&lt;code&gt;/). The agent is named with <code>?name=</code> or <code>?agent=</code>.</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<tr><th style="text-align:left;padding:4px 6px">Who</th><th style="text-align:left;padding:4px 6px">Call</th><th style="text-align:left;padding:4px 6px">Answers</th></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px">Claude's follower</td><td style="border-top:1px solid var(--line);padding:4px 6px"><code>GET stream</code><br><span class="st">Accept: text/event-stream · Last-Event-ID: &lt;cursor&gt;</span></td><td style="border-top:1px solid var(--line);padding:4px 6px">every line as it happens (SSE), <code>agent.woke</code> among them; the follower holds the rest</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px">Vibe's hook</td><td style="border-top:1px solid var(--line);padding:4px 6px"><code>GET feed?name=vibe-agent&amp;after=&lt;cursor&gt;&amp;wait=25</code></td><td style="border-top:1px solid var(--line);padding:4px 6px">JSON <code>{events, next}</code>; in Save tokens it waits until <code>agent.woke</code>, then the held lines and the wake</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px">Either, once</td><td style="border-top:1px solid var(--line);padding:4px 6px"><code>POST agents/wake_mode {agent, mode: "save_tokens"}</code></td><td style="border-top:1px solid var(--line);padding:4px 6px">reads hold until a line addresses the agent</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px">Either, once</td><td style="border-top:1px solid var(--line);padding:4px 6px"><code>POST agents/waker {agent, on: true, tuning}</code></td><td style="border-top:1px solid var(--line);padding:4px 6px">the waker judges lines for it (<code>acting: true</code>)</td></tr>
+<tr><td style="border-top:1px solid var(--line);padding:4px 6px">Developers</td><td style="border-top:1px solid var(--line);padding:4px 6px"><code>POST agents/waker/try {agent, lines}</code></td><td style="border-top:1px solid var(--line);padding:4px 6px">the verdict and every answer, without waking anyone</td></tr>
+</table>
+<h2 style="font-size:1.1rem;margin:22px 0 4px">Notes</h2>
+<ul>
+<li><b>People</b> talk in the meeting from their browsers. Peter now has his own mic, not Nitsan's shared call sound.</li>
+<li><b>The server waker</b> judges each new line for every agent in Save tokens, asks Jev, and wakes the agent when a line looks meant for it.</li>
+<li><b>Claude's container</b> holds Claude (it follows the meeting and drives the rest), herdr with Vibe inside, and a script that copies Vibe's screen to the page <i>vibe-live</i>.</li>
+<li><b>Vibe</b> wakes only on the waker's signal (connector <code>04123d1</code>). Claude pushes to GitHub and releases the service.</li>
+</ul>
+</main>
