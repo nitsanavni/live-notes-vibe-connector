@@ -194,6 +194,23 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_hook(LIVE_NOTES_WAKE_ON="", LIVE_NOTES_MAX_WAIT_S="2"), "")
         self.assertEqual(open(self.cf).read(), "c6")
 
+    def test_waker_mode_wakes_on_the_services_wake_not_on_the_name(self):
+        os.makedirs(os.path.dirname(self.cf))
+        open(self.cf, "w").write("c5")
+        woke = {"type": "event", "name": "agent.woke", "to": ["vibe-agent"], "text": "woke"}
+        self.feed.responses = [(200, {"next": "c6", "events": [speech(6, text="Vibe, are you there?")]}),
+                               (200, {"next": "c7", "events": [speech(7, text="can you add that to your page?"), woke]})]
+        reason = json.loads(self.run_hook(LIVE_NOTES_WAKE_ON="waker"))["reason"]
+        self.assertIn("can you add that to your page?", reason)
+        self.assertEqual(open(self.cf).read(), "c7")
+
+    def test_waker_mode_ignores_a_wake_for_another_agent(self):
+        os.makedirs(os.path.dirname(self.cf))
+        open(self.cf, "w").write("c5")
+        woke = {"type": "event", "name": "agent.woke", "to": ["nitsan-claude"], "text": "woke"}
+        self.feed.responses = [(200, {"next": "c6", "events": [speech(6, text="Vibe, hello"), woke]})]
+        self.assertEqual(self.run_hook(LIVE_NOTES_WAKE_ON="waker", LIVE_NOTES_MAX_WAIT_S="2"), "")
+
     def test_wakes_on_to_or_mention(self):
         os.makedirs(os.path.dirname(self.cf))
         open(self.cf, "w").write("c5")

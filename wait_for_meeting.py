@@ -88,9 +88,20 @@ def wake_words(env, me):
     v = env.get("LIVE_NOTES_WAKE_ON", "").strip()
     if v.lower() == "all":
         return None
+    if v.lower() == "waker":
+        return WAKER
     if v:
         return [w.strip().lower() for w in v.split(",") if w.strip()]
     return sorted({me.lower(), me.split("-")[0].lower()})
+
+
+WAKER = "waker"  # LIVE_NOTES_WAKE_ON=waker: the service's waker decides (agent.woke), no word filter
+
+
+def woke_me(ev, me):
+    """The service's waker woke this agent: an agent.woke event addressed to it."""
+    to = [str(n).lower() for n in (ev.get("to") or [])]
+    return ev.get("type") == "event" and ev.get("name") == "agent.woke" and me.lower() in to
 
 
 def calls_me(ev, me, words):
@@ -209,9 +220,14 @@ def run(env=None, sleep=time.sleep, clock=time.monotonic):
                 backoff = min(backoff * 2, 30.0)
                 continue
             nxt = d.get("next") or d.get("cursor") or cursor
-            lines = [e for e in d.get("events") or [] if is_line(e, name)]
+            events = d.get("events") or []
+            lines = [e for e in events if is_line(e, name)]
             heard = (heard + lines)[-CONTEXT:]
-            if lines and (words is None or any(calls_me(e, name, words) for e in lines)):
+            if words == WAKER:
+                hit = any(woke_me(e, name) for e in events)
+            else:
+                hit = lines and (words is None or any(calls_me(e, name, words) for e in lines))
+            if hit:
                 wake = heard
                 save_cursor(cfile, nxt)
                 if turn:
